@@ -2,6 +2,9 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 interface EventCardProps {
   id: string;
@@ -28,8 +31,29 @@ export default function EventCard({
   thumbnail,
   category
 }: EventCardProps) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const registerMutation = useMutation({
+    mutationFn: () => apiRequest(`/api/events/${id}/register`, { method: "POST" }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/events"] });
+      toast({
+        title: "Registration Successful!",
+        description: `You have been registered for ${title}`,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Registration Failed",
+        description: error.message || "Unable to register for this event. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleRegister = () => {
-    console.log(`Registering for event: ${title}`);
+    registerMutation.mutate();
   };
 
   return (
@@ -92,10 +116,15 @@ export default function EventCard({
         <Button 
           onClick={handleRegister}
           className="w-full"
-          disabled={registered >= capacity}
+          disabled={registered >= capacity || registerMutation.isPending}
           data-testid={`button-register-${id}`}
         >
-          {registered >= capacity ? "Event Full" : "Register Now"}
+          {registerMutation.isPending 
+            ? "Registering..." 
+            : registered >= capacity 
+              ? "Event Full" 
+              : "Register Now"
+          }
         </Button>
       </CardContent>
 
