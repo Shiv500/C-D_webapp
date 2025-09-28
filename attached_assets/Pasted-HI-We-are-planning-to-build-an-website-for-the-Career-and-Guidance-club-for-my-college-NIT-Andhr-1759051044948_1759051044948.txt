@@ -1,0 +1,39 @@
+HI !
+
+We are planning to build an website for the Career and Guidance club for my college "NIT Andhra Pradesh " . In this prompt i am explaining what are my needs and the workflow of the website,design,color and the hover effects .
+
+
+
+The theme color of the website should be trusted blue and you can use the color palletes in blue . the website should contain a header . in header there is a club logo,club name in top left corner and in right there is a menubar which contains 1) home 2) events 3) quiz 4) gallery 5) opprtunities 6) stories 7) about us page links so that if i click on them we will be redirecyed to the respective page .
+
+
+
+1) Home Page : Entry point of the website . which welcomes the user . in the home page there is a "Our Vision " section which contains some description about the club and the motivation . "Motivational quotes" section .after that there is usual footer. It should contain a "Start a quiz!" button , Onclicking it shuld redirect me to the quiz .
+
+
+
+2) Events : This page should contain our upcoming events details of the club . the design should contain cards which contains an thumbnail of the event and the details . on hovering on them the should act like an rocket -> menas at the bottom of the card there should a fire like animation to show the career rocket on hover on cards .
+
+
+
+3) Quiz : this page is the start point of the quiz . I am providing you a python file which contains a code regarding the design and working of the this page . please refer to that page to build this page . keep synchronizing with it .
+
+
+
+4) Gallery : this page should contain images of the events conducted . Give a topnotch design to show all the images .
+
+
+
+5)Opportunities : this page contains information flow diagrams and all related to the career opprotunities . for now leave it blank . we will add information further .
+
+
+
+6) stories : this page should contain top-notch design to show success storis of the students and all
+
+
+
+7) about us : this page contains the profiles of all the club members . the profile should be card and this page contains multiple profiles . the progile image should be of egg like structure . in the top line of the page there should be profile for faculty co-ordinator . 2nd profile of secretary 3) profiles of 2 co-secs 4) profiles of the joint secs 5) profiles of executive members 6) volunteers .
+
+
+
+Design a website with top-notch design . structured code and should not be conjusted .
